@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kurbits</title>
+<meta name="description" content="A browser game where a painted Dala horse gallops through Dalarna while the seasons change.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15304F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Grenze+Gotisch:wght@600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="title" data-season="0">
+<canvas id="stage" aria-label="A painted horse galloping through a Swedish landscape" role="img"></canvas>
+
+<div id="hud" aria-hidden="true">
+  <div id="meters"><span id="dist">0</span> <span class="unit">m</span></div>
+  <div id="lives"></div>
+  <div id="vine"></div>
+</div>
+
+<div id="tools">
+  <button id="sound" type="button" aria-pressed="true" aria-label="Sound"></button>
+  <button id="pause" type="button" aria-label="Pause"></button>
+</div>
+
+<p id="banner" role="status"></p>
+
+<main id="menu">
+  <section id="title-card">
+    <h1 id="headline">Kurbits</h1>
+    <p id="lede">A painted horse, one year of Dalarna, and a lot of fences.</p>
+  </section>
+  <section id="controls">
+    <button id="go" type="button">Start running</button>
+    <p id="how">Tap, click or press space to jump. Hold for a higher jump. Ten apples make the horse bloom.</p>
+    <fieldset id="coats"><legend>Pick your horse</legend></fieldset>
+  </section>
+</main>
+
+<noscript>Kurbits needs JavaScript to run.</noscript>
+<script src="js/core.js"></script>
+<script src="js/horse.js"></script>
+<script src="js/world.js"></script>
+<script src="js/props.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

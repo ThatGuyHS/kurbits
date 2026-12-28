@@ -1,0 +1,104 @@
+:root {
+  --red: #C62F1D; --red-deep: #8F1D14; --chalk: #F8F1E1; --ochre: #E2A22B; --blue-deep: #15304F; --leaf: #3E7F4B;
+  --ink: var(--blue-deep); --paper: var(--chalk); --mist: #FBE6B4;
+  --display: "Grenze Gotisch", "UnifrakturCook", Georgia, serif;
+  --text: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden; background: var(--blue-deep); color: var(--ink);
+  font: 500 18px/1.4 var(--text); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+/* Winter is the only night sky, so the lettering flips from ink to chalk there. */
+body[data-season="1"] { --mist: #F3DDB4; }
+body[data-season="2"] { --ink: var(--chalk); --paper: var(--blue-deep); --mist: #14294E; }
+body[data-season="3"] { --mist: #EAF1EC; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+h1, p, fieldset { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; }
+
+/* In-run readouts */
+#hud { position: fixed; top: 18px; left: 24px; pointer-events: none; transition: opacity .35s, color .8s; }
+#meters { font: 800 58px/.9 var(--display); font-variant-numeric: tabular-nums; }
+#meters .unit { font-size: 34px; }
+#lives { display: flex; gap: 6px; margin-top: 8px; }
+#lives svg { width: 26px; height: 28px; fill: var(--ochre); stroke: var(--ink); stroke-width: 3; paint-order: stroke; stroke-linejoin: round; overflow: visible; transition: opacity .3s, transform .3s; }
+#lives .nail { stroke: none; }
+#lives .nail { fill: var(--red-deep); }
+#lives .lost { opacity: .32; stroke: none; transform: rotate(28deg) scale(.86); fill: var(--ink); }
+#vine { position: fixed; top: 14px; left: 50%; width: min(330px, 42vw); transform: translateX(-50%); }
+#vine svg { display: block; width: 100%; overflow: visible; }
+#vine .stem { fill: none; stroke: #2C6A45; stroke-width: 3.4; stroke-linecap: round; }
+#vine .frond { fill: #3E7F4B; }
+#vine .bud { fill: #8DB65B; stroke: #2C6A45; stroke-width: 2; }
+#vine .open { transform: scale(0) rotate(-70deg); transition: transform .38s cubic-bezier(.3, 1.5, .5, 1); }
+#vine .open.on { transform: none; }
+body:not([data-state="run"]):not([data-state="pause"]) #hud { opacity: 0; }
+
+#tools { position: fixed; z-index: 2; top: 16px; right: 20px; display: flex; gap: 6px; }
+#tools button { width: 46px; height: 46px; padding: 10px; border: 0; border-radius: 50% 46% 52% 48%; background: none; transition: color .8s; }
+#tools button:hover { background: color-mix(in srgb, var(--paper) 55%, transparent); }
+#tools svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+#tools .line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+body:not([data-state="run"]) #pause { display: none; }
+
+#banner {
+  position: fixed; top: 19%; left: 0; right: 0; text-align: center; pointer-events: none; padding: 0 20px;
+  font: 800 clamp(38px, 6.4vw, 72px)/1 var(--display); text-shadow: 0 0 5px var(--mist), 0 0 20px var(--mist); opacity: 0; transition: opacity .45s, color .8s;
+}
+#banner.on { opacity: 1; }
+body:not([data-state="run"]) #banner { opacity: 0; }
+
+/* Title, pause and end screens share one layout: words in the open sky, horse beside them */
+#menu { position: fixed; inset: 0; padding: clamp(28px, 7vh, 72px) clamp(24px, 5.5vw, 84px); display: flex; flex-direction: column; gap: 24px; transition: opacity .35s, color .8s; }
+/* a bank of mist keeps the words readable over trees and houses */
+#menu::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--mist) 84%, transparent), color-mix(in srgb, var(--mist) 66%, transparent) 30%, transparent 58%);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 79%); mask-image: linear-gradient(180deg, #000 62%, transparent 79%); }
+body[data-state="run"] #menu { opacity: 0; pointer-events: none; }
+#title-card, #controls { max-width: 460px; }
+#headline { font: 800 clamp(76px, 12.5vw, 168px)/.8 var(--display); letter-spacing: -.01em; margin-left: -.03em; }
+body:not([data-state="title"]) #headline { font-size: clamp(66px, 9.5vw, 128px); }
+#lede { margin-top: 18px; font-size: clamp(18px, 1.75vw, 22px); line-height: 1.3; font-weight: 700; max-width: 24em; text-wrap: balance; }
+#go {
+  min-height: 60px; padding: 8px 34px 11px; border: 0; background: var(--red); color: var(--chalk);
+  font: 600 31px/1 var(--display); border-radius: 13px 17px 12px 18px / 17px 12px 18px 13px;
+  box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 6px var(--ochre); transition: background .15s, transform .15s;
+}
+#go:hover { background: var(--red-deep); box-shadow: inset 0 0 0 4px var(--red-deep), inset 0 0 0 6px var(--ochre); }
+#go:active { transform: translateY(2px); }
+#how { margin-top: 14px; max-width: 25em; text-wrap: pretty; }
+#coats { border: 0; padding: 0; margin-top: 18px; display: flex; gap: 8px; }
+#coats legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+#coats label { position: relative; display: block; width: 92px; padding: 4px 4px 7px; text-align: center; font-size: 15px; line-height: 1.1; font-weight: 700; color: var(--blue-deep); background: #B9D0D3; border-radius: 12px 15px 11px 16px / 15px 11px 16px 12px; cursor: pointer; }
+#coats input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+#coats canvas { display: block; width: 100%; aspect-ratio: 1; }
+#coats label:has(:checked) { background: var(--ochre); }
+#coats label:has(:focus-visible) { outline: 3px solid var(--blue-deep); outline-offset: 2px; }
+body[data-state="pause"] #how, body[data-state="pause"] #coats, body[data-state="over"] #how { display: none; }
+
+/* Tall screens: title in the sky, controls on the earth below the road */
+.tall #menu { justify-content: space-between; align-items: center; text-align: center; padding: max(6vh, 58px) 18px 3vh; }
+body.tall #menu::before { -webkit-mask-image: none; mask-image: none; background: linear-gradient(0deg, rgb(22 14 18 / .78), rgb(22 14 18 / .6) 24%, transparent 37%), linear-gradient(180deg, color-mix(in srgb, var(--mist) 78%, transparent), color-mix(in srgb, var(--mist) 55%, transparent) 22%, transparent 38%); }
+.tall #headline { font-size: clamp(84px, 25vw, 190px); }
+.tall #lede { margin-inline: auto; }
+.tall #controls { max-width: 440px; width: 100%; color: var(--chalk); }
+.tall #how { margin-inline: auto; font-size: 17px; line-height: 1.3; }
+.tall #coats { justify-content: center; }
+.tall #coats legend { width: 100%; }
+.tall #coats label { flex: 1; max-width: 92px; font-size: 14px; }
+.tall #meters { font-size: 48px; }
+.tall #vine { top: 92px; width: min(300px, 78vw); }
+.tall #banner { top: 25%; }
+.tall #lives svg { width: 22px; height: 24px; }
+
+@media (max-height: 560px) and (min-aspect-ratio: 21/20) {
+  #menu { padding-block: 18px; gap: 12px; }
+  #headline { font-size: 72px; } #lede { margin-top: 8px; font-size: 17px; } #how { display: none; }
+  #go { min-height: 48px; font-size: 25px; } #coats { margin-top: 10px; } #coats label { width: 70px; font-size: 13px; }
+  #coats legend { margin-bottom: 4px; } #meters { font-size: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01s !important; } }
